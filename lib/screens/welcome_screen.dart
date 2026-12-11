@@ -1,12 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Step 1 of Roznamcha: the welcome screen.
+/// Step 1 of Roznamcha: the welcome screen, built in week 3.
 ///
-/// Read the whole file first. The comments name the idea each part shows.
-/// Each `Placeholder` is a box that marks where a TODO goes; the app runs
-/// before you start, and it looks like a wireframe.
+/// Step 2 gives it one new thing: a callback for the button. The screen
+/// doesn't know what happens after "Get started". Whoever builds the screen
+/// decides, by passing a function in `onGetStarted` (see app_flow.dart).
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key});
+  const WelcomeScreen({super.key, required this.onGetStarted});
+
+  /// Called when the user taps "Get started". A function stored in a field.
+  final VoidCallback onGetStarted;
 
   @override
   Widget build(BuildContext context) {
@@ -23,12 +26,11 @@ class WelcomeScreen extends StatelessWidget {
           // A Column lays its children out top to bottom.
           child: Column(
             children: [
+              // Two equal Spacers: the button sits at the bottom and the rest
+              // is centred.
               const Spacer(),
-              // TODO 6: Put a `const Spacer()` here, and another one just
-              // above the button's Row, so the button sits at the bottom and
-              // the rest is centred.
               // A Stack draws its children on top of each other: the circle
-              // first, then whatever comes next.
+              // first, then the illustration.
               Stack(
                 alignment: Alignment.center,
                 children: [
@@ -40,71 +42,52 @@ class WelcomeScreen extends StatelessWidget {
                       shape: BoxShape.circle,
                     ),
                   ),
-                  // TODO 2: Replace the SizedBox and its Placeholder with the
-                  // illustration: Image.asset with the path
-                  // 'assets/images/welcome.png', width 180 and height 180.
-                  // Then list the file under `assets:` in pubspec.yaml, or the
-                  // app can't find it.
-                 Image.asset('assets/images/welcome.png', width: 180, height: 180),
+                  Image.asset(
+                    'assets/images/welcome.png',
+                    width: 180,
+                    height: 180,
+                  ),
                 ],
               ),
               const SizedBox(height: 32),
-              // TODO 3: Add `final text = Theme.of(context).textTheme;` under
-              // `colors` above. Then replace the Placeholder with two Text
-              // widgets, centred:
-              // the app name 'Roznamcha' in `text.displaySmall`, bold, in
-              // `colors.primary`; a `SizedBox(height: 8)`; then the greeting
-              // 'Assalam o Alaikum! Keep a diary of your days.' in
-              // `text.bodyLarge`, in `colors.onSurfaceVariant`.
-            Text(
-  'Roznamcha',
-  textAlign: TextAlign.center,
-  style: text.displaySmall?.copyWith(
-    fontWeight: FontWeight.bold,
-    color: colors.primary,
-  ),
-),
-const SizedBox(height: 8),
-Text(
-  'Assalam o Alaikum! Keep a diary of your days.',
-  textAlign: TextAlign.center,
-  style: text.bodyLarge?.copyWith(
-    color: colors.onSurfaceVariant,
-  ),
-),
+              Text(
+                'Roznamcha',
+                textAlign: TextAlign.center,
+                style: text.displaySmall?.copyWith(
+                  color: colors.primary,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Assalam o Alaikum! Keep a diary of your days.',
+                textAlign: TextAlign.center,
+                style: text.bodyLarge?.copyWith(color: colors.onSurfaceVariant),
+              ),
               const SizedBox(height: 24),
-              // TODO 4: Replace the Placeholder with a Row of three FeatureItem
-              // widgets (see the bottom of this file), each wrapped in an
-              // Expanded so the three share the width equally:
-              // Icons.edit_note 'Write', Icons.mood 'Mood', Icons.lock_outline
-              // 'Private'.
-              Row(
-  children: [
-    Expanded(
-      child: FeatureItem(Icons.edit_note, 'Write'),
-    ),
-    Expanded(
-      child: FeatureItem(Icons.mood, 'Mood'),
-    ),
-    Expanded(
-      child: FeatureItem(Icons.lock_outline, 'Private'),
-    ),
-  ],
-),
-              // TODO 5: Replace the Placeholder with the 'Get started' button:
-              // a FilledButton whose onPressed is an empty function, `() {}`,
-              // inside a Row and an Expanded, so it fills the width.
+              // Three FeatureItems in a Row, each in an Expanded, so the three
+              // share the width equally.
+              const Row(
+                children: [
+                  Expanded(child: FeatureItem(Icons.edit_note, 'Write')),
+                  Expanded(child: FeatureItem(Icons.mood, 'Mood')),
+                  Expanded(child: FeatureItem(Icons.lock_outline, 'Private')),
+                ],
+              ),
               const Spacer(),
-             Row(
-  children: [
-    Expanded(
-      child: FilledButton(
-        onPressed: () {},
-        child: const Text('Get started'),
-      ),
-    ),
-  ],
-),
+              Row(
+                children: [
+                  Expanded(
+                    child: FilledButton(
+                      // TODO 1: Replace the empty function with `onGetStarted`,
+                      // the callback this screen was given. A tap then reaches
+                      // app_flow.dart.
+                      onPressed: () {},
+                      child: const Text('Get started'),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),
