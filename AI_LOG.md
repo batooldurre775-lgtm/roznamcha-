@@ -12,8 +12,16 @@ Entry 1 is required this week. Step 8 of the handout tells you what to do.
 
 ### Entry 1: two solutions, compared
 
-- **The prompt (or a summary of it):**
-- **What the AI produced:**
-- **What was wrong or missing, and how I found it:**
-- **What I changed:**
-- **One thing I learned:**
+- **The prompt (or a summary of it):** I asked AI for two ways to write TODO 4, `sortEntries` in `lib/entry_queries.dart`, and to compare them.
+- **What the AI produced:** Two solutions. One used a `switch` on `order` with a case for each of `newestFirst`, `oldestFirst` and `titleAToZ`. The other used `if / else if`. Both copied the list with `[...entries]` first, then sorted the copy with `compareTo`, comparing `b` with `a` for newest first and titles in lower case for A to Z.
+- **What was wrong or missing, and how I found it:** Nothing was wrong in the two solutions themselves, but earlier AI had rewritten whole files instead of only the TODOs, and changed given code and even test files. I found it from `flutter test`: the starter should give `+31 -21`, but I got `+16 -31`, and `git status` showed almost every file changed.
+- **What I changed:** I chose the `switch` solution because the three cases are clear to read and Dart checks that no case is missing. I also restored the starter with `git restore .`, deleted extra folders AI had made, and then only filled in the seven TODOs, keeping the TODO comments.
+- **One thing I learned:** `sort` changes the list it is called on, so I must sort a copy, otherwise the original entries change order. I also learned to check `git status` and the test summary line to see if AI changed files it should not change.
+
+### Entry 2: fixing the broken starter
+
+- **The prompt (or a summary of it):** I showed AI my `flutter test` output and asked why the tests were not passing.
+- **What the AI produced:** It pointed out a `)` instead of `}` at the end of `lib/app_flow.dart`, and then that given files and test files had been changed.
+- **What was wrong or missing, and how I found it:** Fixing only the bracket was not enough. The tests went from `+10 -20` to `+16 -31`, still not the starter's `+31 -21`.
+- **What I changed:** I restored all files to the starter, removed the extra `lib/models` and `lib/services` folders and `out.txt`, and redid TODO 1 to 7 one file at a time.
+- **One thing I learned:** One error in `lib/` stops whole test files from loading, so I should fix compile errors and run `flutter analyze` before reading test failures. After the TODOs, all 52 tests passed and analyze showed no issues.
