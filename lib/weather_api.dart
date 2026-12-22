@@ -41,7 +41,19 @@ Future<Weather> fetchCurrentWeather(Dio dio) async {
   // `try { ... }`, and add `on DioException catch (error) { ... }` after it.
   // In the catch block, throw a WeatherException whose message is
   // `weatherErrorMessage(error)`, so the app has words to show.
-  throw const WeatherException('The weather is not connected yet.');
+ try {
+    final response = await dio.get<Map<String, dynamic>>(
+      '/v1/forecast',
+      queryParameters: {
+        'latitude': cityLatitude,
+        'longitude': cityLongitude,
+        'current': 'temperature_2m',
+      },
+    );
+    return Weather.fromJson(response.data!);
+  } on DioException catch (error) {
+    throw WeatherException(weatherErrorMessage(error));
+  }
 }
 
 /// Says what went wrong with a request, in words for the user.
@@ -57,5 +69,14 @@ String weatherErrorMessage(DioException error) {
   // from `error.response?.statusCode` in place of 500. Any other type gives
   // the sentence below: keep it as the `default`. Replace the `return` line
   // below.
-  return 'Could not load the weather.';
+  
+return switch (error.type) {
+    DioExceptionType.connectionError => 'No internet connection.',
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.receiveTimeout =>
+      'The weather service is too slow.',
+    DioExceptionType.badResponse =>
+      'The weather service has a problem (${error.response?.statusCode}).',
+    _ => 'Could not load the weather.',
+  };
 }

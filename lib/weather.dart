@@ -28,7 +28,12 @@ class Weather {
     // `.toDouble()`: a JSON number can be 20 or 19.9. Its `unit` is the
     // second map's `temperature_2m`, as a `String`. Replace the `return`
     // line below.
-    return const Weather(temperature: 0, unit: '');
+   final current = json['current'] as Map<String, dynamic>;
+    final units = json['current_units'] as Map<String, dynamic>;
+    return Weather(
+      temperature: (current['temperature_2m'] as num).toDouble(),
+      unit: units['temperature_2m'] as String,
+    );
   }
 
   /// The air temperature, such as 19.9.

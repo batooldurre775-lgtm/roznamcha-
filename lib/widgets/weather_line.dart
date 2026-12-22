@@ -41,6 +41,9 @@ class _WeatherLineState extends State<WeatherLine> {
     // TODO 4: Start a new load: call `widget.loadWeather()` again and put
     // the new Future in `_weather`, inside `setState`, so the line builds
     // again and follows the new Future.
+        setState(() {
+      _weather = widget.loadWeather();
+    });
   }
 
   @override
@@ -62,10 +65,16 @@ class _WeatherLineState extends State<WeatherLine> {
           // `onRetry: _retry`. Otherwise the weather has arrived: return
           // `WeatherDataRow(weather: snapshot.data!)`. Replace the `return`
           // lines below.
+          if (snapshot.connectionState == ConnectionState.waiting) {
+          return const WeatherLoadingRow();
+        }
+        if (snapshot.hasError) {
           return WeatherErrorRow(
-            error: const WeatherException('No weather yet.'),
+            error: snapshot.error!,
             onRetry: _retry,
           );
+        }
+        return WeatherDataRow(weather: snapshot.data!);
         },
       ),
     );

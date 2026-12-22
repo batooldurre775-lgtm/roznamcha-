@@ -25,3 +25,11 @@ Entry 1 is required this week. Step 8 of the handout tells you what to do.
 - **What was wrong or missing, and how I found it:** Fixing only the bracket was not enough. The tests went from `+10 -20` to `+16 -31`, still not the starter's `+31 -21`.
 - **What I changed:** I restored all files to the starter, removed the extra `lib/models` and `lib/services` folders and `out.txt`, and redid TODO 1 to 7 one file at a time.
 - **One thing I learned:** One error in `lib/` stops whole test files from loading, so I should fix compile errors and run `flutter analyze` before reading test failures. After the TODOs, all 52 tests passed and analyze showed no issues.
+## Week 6
+Entry 1 is required this week. Steps 6 and 7 of the handout tell you what to do.
+### Entry 1: a model class from JSON, checked with a test
+- **The prompt (or a summary of it):** I showed the AI lib/weather.dart TODO 1 and asked how to fill Weather.fromJson from the Open-Meteo JSON.
+- **What the AI produced:** Code reading json['current'] and json['current_units'], then temperature_2m as a double and its unit as a String.
+- **What was wrong or missing, and how I found it:** My own test first used a made-up 41.5 and I typed temperature_41.5, then temperature2m without the underscore. The test failed with a Null cast error, which showed the key name was wrong.
+- **What I changed:** I opened the real Open-Meteo address for Lahore, used its real 19.1, fixed the key to temperature_2m, and renamed the test to A day in Lahore.
+- **One thing I learned:** JSON keys must match exactly, including the underscore, or the value comes back null.

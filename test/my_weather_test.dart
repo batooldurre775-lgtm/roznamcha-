@@ -30,4 +30,13 @@ void main() {
   // to open the weather service's address for your own city in a browser.
   // Copy the whole response into your test, and check that `fromJson` gives
   // the temperature and the unit that you can read in it.
+    test('A  day in Lahore', () {
+    const text = '''
+    {"current_units": {"temperature_2m": "°C"}, "current": {"temperature_2m": 19.1}}
+    ''';
+    final json = jsonDecode(text) as Map<String, dynamic>;
+    final weather = Weather.fromJson(json);
+    expect(weather.temperature, 19.1);
+    expect(weather.unit, '°C');
+  });
 }
