@@ -33,3 +33,9 @@ Entry 1 is required this week. Steps 6 and 7 of the handout tell you what to do.
 - **What was wrong or missing, and how I found it:** My own test first used a made-up 41.5 and I typed temperature_41.5, then temperature2m without the underscore. The test failed with a Null cast error, which showed the key name was wrong.
 - **What I changed:** I opened the real Open-Meteo address for Lahore, used its real 19.1, fixed the key to temperature_2m, and renamed the test to A day in Lahore.
 - **One thing I learned:** JSON keys must match exactly, including the underscore, or the value comes back null.
+### Entry 2: the screenshot name and push
+- **The prompt (or a summary of it):** I showed the AI photos of my terminal and GitHub because the README screenshot was broken and then old.
+- **What the AI produced:** It found from git ls-files that my file was named "Screenshot .png" with a hidden space, and gave me git mv, then the commands to replace screenshot.png with the weather screenshot and push it.
+- **What was wrong or missing, and how I found it:** The first git mv failed with "bad source" because of the space. Later GitHub still showed the old screenshot, and I found the new one was on my laptop, so GitHub was showing a cached picture.
+- **What I changed:** I renamed the file to screenshot.png, copied the phone screenshot with 12°C in Lahore over it, committed "Week 6: the weather line" and pushed.
+- **One thing I learned:** File names must match exactly, even one hidden space breaks the README picture, and a push can be done while the browser still shows the old picture until a hard refresh.
