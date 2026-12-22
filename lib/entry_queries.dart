@@ -1,36 +1,40 @@
 import 'entry.dart';
 
+/// The orders the home screen can show the entries in.
 enum SortOrder { newestFirst, oldestFirst, titleAToZ }
 
+/// Returns the entries whose title contains [query].
+///
+/// Upper and lower case don't matter: `chai` finds `Chai with Zain`. Spaces
+/// at both ends of [query] don't matter either. An empty [query] keeps every
+/// entry.
 List<Entry> searchEntries(List<Entry> entries, String query) {
-  // TODO 3: Search the list. Trim `query` and make it lower case. Then
-  // return a new list with only the entries whose title, in lower case,
-  // contains it: `where` keeps the items that pass a test, `contains` is the
-  // test, and `toList` makes the list. Replace the `return` line below.
-  final q = query.trim().toLowerCase();
+  // `where` keeps the items that pass a test, `contains` is the test, and
+  // `toList` makes a new list. Both texts are in lower case, so upper and
+  // lower case don't matter.
+  final text = query.trim().toLowerCase();
   return entries
-      .where((entry) => entry.title.toLowerCase().contains(q))
+      .where((entry) => entry.title.toLowerCase().contains(text))
       .toList();
 }
 
+/// Returns a new list with the same entries in the given [order].
+///
+/// The list it was given stays as it is.
 List<Entry> sortEntries(List<Entry> entries, SortOrder order) {
-  // TODO 4: Sort a copy. `sort` changes the list it is called on, so copy
-  // `entries` into a new list first (`[...entries]`) and sort the copy. Give
-  // `sort` a function that compares two entries, `a` and `b`, with
-  // `compareTo`: by `date` for the two date orders (newest first compares
-  // `b` with `a`), and by `title` in lower case for `titleAToZ`. A `switch`
-  // on `order` needs a case for each of the three values. Return the copy.
-  // Replace the `return` line below.
-  final copy = [...entries];
+  // `sort` changes the list it is called on, so this sorts a copy. The
+  // function given to `sort` compares two entries, `a` and `b`. Newest first
+  // compares `b` with `a`, which turns the order round.
+  final sorted = [...entries];
   switch (order) {
     case SortOrder.newestFirst:
-      copy.sort((a, b) => b.date.compareTo(a.date));
+      sorted.sort((a, b) => b.date.compareTo(a.date));
     case SortOrder.oldestFirst:
-      copy.sort((a, b) => a.date.compareTo(b.date));
+      sorted.sort((a, b) => a.date.compareTo(b.date));
     case SortOrder.titleAToZ:
-      copy.sort(
+      sorted.sort(
         (a, b) => a.title.toLowerCase().compareTo(b.title.toLowerCase()),
       );
   }
-  return copy;
+  return sorted;
 }
